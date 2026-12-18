@@ -795,54 +795,61 @@
   }
 
   /* ============================================================
-     진료항목 (TREATMENTS) — 기존 추천대상 섹션 대체
+     진료항목 (TREATMENTS) — 아코디언 카드 (PC: 마우스 올린 카드가 넓어짐)
      ============================================================ */
-  .treat{position:relative;background:#05070f;overflow:hidden;color:#fff;}
+  .treat{background:#fff;padding:70px 0 40px;}
+  .treat-head{padding:0 20px;max-width:1004px;margin:0 auto 24px;}
   .treat-list{list-style:none;margin:0;padding:0;}
   .treat-item{position:relative;overflow:hidden;}
-  .treat-item a{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
-    padding:28px 24px 26px;min-height:196px;}
-  /* 모바일: 각 항목이 자기 배경 이미지를 가짐 */
-  .treat-item .m-bg{position:absolute;inset:0;background-size:cover;background-position:70% center;z-index:0;}
-  .treat-item .m-bg::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(90deg,rgba(5,7,15,.85) 0%,rgba(5,7,15,.35) 55%,rgba(5,7,15,0) 100%);}
-  .treat-icon{width:56px;margin-bottom:14px;}
+  .treat-item a{position:absolute;inset:0;z-index:2;display:block;color:#fff;}
+  /* 모바일: assets/진료항목/mobile/ 의 같은 이름 이미지 사용 (없으면 PC 이미지로 대체) */
+  .treat-bg{position:absolute;inset:0;background-image:var(--bg-m),var(--bg-pc);background-size:cover;background-position:70% center;z-index:0;
+    transition:transform 1.2s cubic-bezier(.22,1,.36,1);}
+  .treat-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(5,7,15,.8) 0%,rgba(5,7,15,.3) 55%,rgba(5,7,15,0) 100%);}
+  /* 모바일: 세로로 쌓인 카드 */
+  .treat-item{height:216px;}
+  .treat-content{position:absolute;left:24px;top:50%;transform:translateY(-22%);text-shadow:0 1px 8px rgba(0,0,0,.25);}
+  .treat-icon{position:absolute;left:0;bottom:calc(100% + 12px);width:56px;}
   .treat-icon img{width:100%;height:auto;display:block;}
-  .treat-eng{font-size:15px;letter-spacing:.2px;margin:0 0 4px;opacity:.95;}
-  .treat-name{font-size:26px;font-weight:700;margin:0;letter-spacing:-.3px;}
-  .treat-arrow{width:44px;height:31px;margin-top:22px;display:block;overflow:visible;}
-  .treat-arrow .a-circle{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease;}
-  .treat-arrow .a-line{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease;}
-  .treat-bgs{display:none;}
+  .treat-eng{font-size:15px;letter-spacing:.2px;margin:0 0 4px;opacity:.95;white-space:nowrap;}
+  .treat-name{font-size:26px;font-weight:700;margin:0;letter-spacing:-.3px;white-space:nowrap;}
+  .treat-arrow{position:absolute;left:0;top:calc(100% + 16px);width:44px;height:31px;display:block;overflow:visible;}
+  .treat-arrow .a-circle,.treat-arrow .a-line{transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s ease;}
 
   @media (min-width:900px){
-    .treat{height:100vh;min-height:600px;}
-    .treat-bgs{display:block;position:absolute;inset:0;z-index:0;}
-    .treat-bgs .bg{position:absolute;inset:0;background-size:cover;background-position:center;
-      opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 2.4s cubic-bezier(.22,1,.36,1);}
-    .treat-bgs .bg.is-active{opacity:1;transform:scale(1);}
-    .treat-bgs::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15);}
-    .treat-list{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);height:100%;}
-    .treat-item{border-left:1px solid rgba(255,255,255,.35);}
-    .treat-item:first-child{border-left:none;}
-    .treat-item .m-bg{display:none;}
-    /* 활성 칸: 아래에서 올라오는 파란 그라데이션 */
-    .treat-item::before{content:"";position:absolute;inset:0;z-index:1;
-      background:linear-gradient(180deg,rgba(0,32,255,0) 0%,rgba(0,32,255,.12) 30%,rgba(0,32,255,.55) 70%,rgba(0,32,255,.92) 100%);
-      opacity:0;transition:opacity 1.2s ease;}
-    .treat-item.is-active::before{opacity:1;}
-    .treat-item a{height:100%;min-height:0;align-items:center;justify-content:center;text-align:center;padding:40px 20px;}
-    .treat-icon{width:96px;margin-bottom:22px;}
-    .treat-eng{font-size:20px;}
-    .treat-name{font-size:38px;}
-    /* 화살표: 비활성일 땐 숨김 → 활성 시 원은 오른쪽에서, 선은 왼쪽에서 살짝 들어와 합쳐짐 */
-    .treat-arrow{width:73px;height:51px;margin-top:32px;}
+    .treat{padding:120px 40px 100px;}
+    .treat-head{padding:0;margin-bottom:40px;}
+    .treat-list{display:flex;gap:6px;max-width:1004px;margin:0 auto;height:505px;}
+    .treat-item{height:auto;flex:1 1 0;min-width:0;border-radius:12px;
+      transition:flex-grow .9s cubic-bezier(.22,1,.36,1);}
+    .treat-bg{background-image:var(--bg-pc);background-position:center;}
+    .treat-bg::after{display:none;}
+    /* 이미지 딤: 검정 20% (PC만) */
+    .treat-bg::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.2);}
+    /* 마우스 올린 카드만 넓어지고 나머지는 좁아짐 */
+    .treat-list:hover .treat-item,.treat-list:focus-within .treat-item{flex-grow:.55;}
+    .treat-list .treat-item:hover,.treat-list .treat-item:focus-within{flex-grow:4.2;}
+    .treat-item:hover .treat-bg{transform:scale(1.03);}
+    .treat-content{left:0;right:0;text-align:center;top:52%;transform:translateY(-50%);}
+    .treat-eng{font-size:15px;transition:opacity .5s ease;}
+    .treat-name{font-size:28px;transition:opacity .5s ease;}
+    /* 좁아진 카드는 글자 숨김 */
+    .treat-list:hover .treat-item:not(:hover) .treat-eng,
+    .treat-list:hover .treat-item:not(:hover) .treat-name{opacity:0;transition-duration:.3s;}
+    /* 아이콘·화살표: 평소엔 숨김 → 넓어진 카드에서 나타남 */
+    .treat-icon{left:50%;width:80px;margin-left:-40px;bottom:calc(100% + 16px);
+      opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .8s cubic-bezier(.22,1,.36,1);}
+    .treat-item:hover .treat-icon,.treat-item:focus-within .treat-icon{opacity:1;transform:none;transition-delay:.25s;}
+    .treat-arrow{left:50%;margin-left:-30px;width:60px;height:42px;top:calc(100% + 22px);}
+    /* 화살표: 원은 오른쪽에서, 선은 왼쪽에서 살짝 들어와 합쳐짐 */
     .treat-item .a-circle{opacity:0;transform:translateX(10px);}
     .treat-item .a-line{opacity:0;transform:translateX(-10px);}
-    .treat-item.is-active .a-circle,.treat-item.is-active .a-line{opacity:1;transform:translateX(0);}
+    .treat-item:hover .a-circle,.treat-item:hover .a-line,
+    .treat-item:focus-within .a-circle,.treat-item:focus-within .a-line{opacity:1;transform:translateX(0);transition-delay:.3s;}
   }
   @media (prefers-reduced-motion: reduce){
-    .treat-bgs .bg,.treat-arrow .a-circle,.treat-arrow .a-line{transition:none;}
+    .treat-item,.treat-bg,.treat-icon,.treat-arrow .a-circle,.treat-arrow .a-line{transition:none;}
   }
 
   /* ============================================================
@@ -1090,48 +1097,54 @@
 </div>
 
   <!-- TREATMENTS / 진료항목 (기존 추천대상 섹션 대체) -->
-  <section class="treat" id="treatments" data-header-theme="dark" aria-label="진료항목">
-    <div class="treat-bgs" aria-hidden="true">
-      <div class="bg is-active" data-idx="0" style="background-image:url('assets/진료항목/뉴스마일라식프로.jpg');"></div>
-      <div class="bg" data-idx="1" style="background-image:url('assets/진료항목/뉴스마일라식.jpg');"></div>
-      <div class="bg" data-idx="2" style="background-image:url('assets/진료항목/노안.백내장.jpg');"></div>
-      <div class="bg" data-idx="3" style="background-image:url('assets/진료항목/안내렌즈삽입술.jpg');"></div>
+  <section class="treat" id="treatments" aria-label="진료항목">
+    <div class="treat-head">
+      <p class="eyebrow reveal-up">TREATMENT</p>
+      <h2 class="heading reveal-up">눈 상태에 꼭 맞는<br />진료를 선택하세요</h2>
     </div>
-    <ul class="treat-list">
-      <li class="treat-item is-active" data-idx="0">
-        <div class="m-bg" style="background-image:url('assets/진료항목/뉴스마일라식프로.jpg');"></div>
+    <ul class="treat-list reveal-up">
+      <li class="treat-item">
         <a href="https://www.smile-i.co.kr/diagnosis/vision_center/new_smile_pro.php">
-          <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/뉴스마일라식프로_icon.svg" alt="" /></span>
-          <p class="treat-eng">NEW SMILE PRO</p>
-          <h3 class="treat-name">뉴 스마일 프로</h3>
-          <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          <div class="treat-bg" style="--bg-pc:url('assets/진료항목/뉴스마일라식프로.jpg');--bg-m:url('assets/진료항목/mobile/뉴스마일라식프로.jpg');"></div>
+          <div class="treat-content">
+            <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/뉴스마일라식프로_icon.svg" alt="" /></span>
+            <p class="treat-eng">NEW SMILE PRO</p>
+            <h3 class="treat-name">뉴 스마일 프로</h3>
+            <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          </div>
         </a>
       </li>
-      <li class="treat-item" data-idx="1">
-        <div class="m-bg" style="background-image:url('assets/진료항목/뉴스마일라식.jpg');"></div>
+      <li class="treat-item">
         <a href="https://www.smile-i.co.kr/diagnosis/vision_center/new_smile.php">
-          <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/뉴스마일라식_icon.svg" alt="" /></span>
-          <p class="treat-eng">NEW SMILE</p>
-          <h3 class="treat-name">뉴 스마일 라식</h3>
-          <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          <div class="treat-bg" style="--bg-pc:url('assets/진료항목/뉴스마일라식.jpg');--bg-m:url('assets/진료항목/mobile/뉴스마일라식.jpg');"></div>
+          <div class="treat-content">
+            <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/뉴스마일라식_icon.svg" alt="" /></span>
+            <p class="treat-eng">NEW SMILE</p>
+            <h3 class="treat-name">뉴 스마일 라식</h3>
+            <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          </div>
         </a>
       </li>
-      <li class="treat-item" data-idx="2">
-        <div class="m-bg" style="background-image:url('assets/진료항목/노안.백내장.jpg');"></div>
+      <li class="treat-item">
         <a href="https://www.smile-i.co.kr/diagnosis/presbyopia_center/presbyopia.php">
-          <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/노안,백내장_icon.svg" alt="" /></span>
-          <p class="treat-eng">PRESBYOPIA · CATARACT</p>
-          <h3 class="treat-name">노안·백내장</h3>
-          <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          <div class="treat-bg" style="--bg-pc:url('assets/진료항목/노안.백내장.jpg');--bg-m:url('assets/진료항목/mobile/노안.백내장.jpg');"></div>
+          <div class="treat-content">
+            <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/노안,백내장_icon.svg" alt="" /></span>
+            <p class="treat-eng">PRESBYOPIA · CATARACT</p>
+            <h3 class="treat-name">노안·백내장</h3>
+            <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          </div>
         </a>
       </li>
-      <li class="treat-item" data-idx="3">
-        <div class="m-bg" style="background-image:url('assets/진료항목/안내렌즈삽입술.jpg');"></div>
+      <li class="treat-item">
         <a href="https://www.smile-i.co.kr/diagnosis/vision_center/lens_insert_evo.php">
-          <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/안내렌즈삽입술_icon.svg" alt="" /></span>
-          <p class="treat-eng">I C L</p>
-          <h3 class="treat-name">안내렌즈삽입술</h3>
-          <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          <div class="treat-bg" style="--bg-pc:url('assets/진료항목/안내렌즈삽입술.jpg');--bg-m:url('assets/진료항목/mobile/안내렌즈삽입술.jpg');"></div>
+          <div class="treat-content">
+            <span class="treat-icon" aria-hidden="true"><img src="assets/진료항목/안내렌즈삽입술_icon.svg" alt="" /></span>
+            <p class="treat-eng">I C L</p>
+            <h3 class="treat-name">안내렌즈삽입술</h3>
+            <svg class="treat-arrow" viewBox="0 0 73 51" fill="none" aria-hidden="true"><circle class="a-circle" fill-opacity="0.4" cx="46.94" cy="25.27" r="25.27" fill="#fff"/><path class="a-line" d="M0 25.272H53.0805M43.1171 15.3086L53.0805 25.272L43.1171 35.2354" stroke="#fff"/></svg>
+          </div>
         </a>
       </li>
     </ul>
@@ -1761,116 +1774,6 @@
     }, { threshold: 0.4 });
 
     io.observe(heading);
-  })();
-
-  // 진료항목: PC에서 마우스를 올린 항목이 활성화 → 배경 이미지 교체 + 그라데이션/화살표 표시
-  (function(){
-    const sec = document.getElementById('treatments');
-    if(!sec) return;
-    const items = Array.from(sec.querySelectorAll('.treat-item'));
-    const bgs = Array.from(sec.querySelectorAll('.treat-bgs .bg'));
-    function activate(i){
-      items.forEach((el,k)=>el.classList.toggle('is-active',k===i));
-      bgs.forEach((el,k)=>el.classList.toggle('is-active',k===i));
-    }
-    items.forEach((el,i)=>{
-      el.addEventListener('mouseenter',()=>activate(i));
-      el.addEventListener('focusin',()=>activate(i));
-    });
-  })();
-
-  // 진료항목: PC에서만 풀페이지 스크롤
-  //  - 아무리 빠르게 스크롤해도 섹션이 보이기 직전 위치(섹션 위/아래)에서 멈춤
-  //  - 거기서 스크롤을 NEED_GESTURES번 해야 섹션이 화면에 딱 맞게 붙음
-  //  - 섹션이 화면에 꽉 찬 뒤에는 스크롤을 NEED_GESTURES번 해야 내려감 (이때는 풀페이지 이동 없이 평소처럼 스크롤)
-  //  ※ ScrollSmoother는 화면이 실제 스크롤 위치를 늦게 따라오므로, 화면 위치가 아닌 실제 스크롤 위치(window.scrollY)로 판단
-  (function(){
-    const sec = document.getElementById('treatments');
-    if(!sec) return;
-    const NEED_GESTURES = 2;   // 섹션에 들어가거나 빠져나가는 데 필요한 스크롤 횟수
-    const MOVE_MS = 1000;      // 이동 애니메이션 동안 추가 입력 무시
-    const pcQuery = window.matchMedia('(min-width:900px)');
-    let lock = false, last = 0, count = 0;
-    let free = false;   // 섹션에서 아래로 빠져나가는 중 (평소처럼 스크롤)
-
-    function y(){ return window.scrollY; }
-    function secY(){ return smoother ? smoother.offset(sec, 'top top') : sec.getBoundingClientRect().top + window.scrollY; }
-    function go(target, ms){
-      lock = true; count = 0;
-      if(smoother) smoother.scrollTo(target, true);
-      else window.scrollTo({ top:target, behavior:'smooth' });
-      setTimeout(()=>{ lock = false; }, ms || MOVE_MS);
-    }
-
-    // ScrollSmoother(normalizeScroll)보다 먼저 받아서 막아야 하므로 capture 단계에서 처리
-    function block(e){ e.preventDefault(); e.stopPropagation(); }
-    window.addEventListener('wheel', function(e){
-      if(!pcQuery.matches || document.body.classList.contains('modal-open')) return;
-      const now = Date.now();
-      const newGesture = now - last > 220;   // 트랙패드·관성 스크롤은 한 번으로 취급
-      last = now;
-      if(lock){ block(e); return; }
-
-      const d = e.deltaY;
-      if(!d) return;
-      const vh = window.innerHeight;
-      const top = secY();
-      const h = sec.offsetHeight;
-      const stopDown = top - vh;   // 섹션 바로 위 (섹션이 화면 아래에 막 닿기 직전)
-      const stopUp = top + h;      // 섹션 바로 아래 (섹션이 화면 위로 막 사라진 위치)
-      const cy = y();
-      const near = (a,b) => Math.abs(a - b) < 6;
-
-      // 섹션에서 아래로 빠져나가는 중이면 평소처럼 스크롤 (섹션을 완전히 벗어나면 해제)
-      if(free){
-        if(cy > top - 6 && cy < stopUp - 1) return;
-        free = false;
-      }
-
-      // 1) 섹션에 딱 붙어 있을 때
-      if(near(cy, top)){
-        if(d > 0){
-          // 아래로: NEED_GESTURES번째 스크롤부터는 풀페이지 이동 없이 평소처럼 내려감
-          if(newGesture) count++;
-          if(count >= NEED_GESTURES){ free = true; count = 0; return; }
-          block(e);
-          return;
-        }
-        block(e);
-        if(!newGesture) return;
-        count++;
-        if(count >= NEED_GESTURES) go(Math.max(0, stopDown));
-        return;
-      }
-      // 2) 섹션 바로 위/아래 멈춤 위치에 있을 때 → NEED_GESTURES번 스크롤하면 섹션으로
-      if((d > 0 && near(cy, stopDown)) || (d < 0 && near(cy, stopUp))){
-        block(e);
-        if(!newGesture) return;
-        count++;
-        if(count >= NEED_GESTURES) go(top);
-        return;
-      }
-      count = 0;
-    }, { passive:false, capture:true });
-
-    // 3) 빠르게 스크롤해서 멈춤 위치를 넘어가도, 실제 스크롤 위치를 매 프레임 멈춤 위치로 되돌림
-    //    (ScrollSmoother 화면은 늦게 따라오므로 섹션이 보이기 전에 멈춤)
-    let prevY = window.scrollY;
-    function clamp(){
-      if(!pcQuery.matches){ prevY = window.scrollY; return; }
-      const cy = window.scrollY;
-      if(!lock){
-        const vh = window.innerHeight, top = secY(), h = sec.offsetHeight;
-        const stopDown = Math.max(0, top - vh), stopUp = top + h;
-        let to = null;
-        if(cy > stopDown + 1 && cy < top - 1) to = prevY >= top - 1 ? top : stopDown;
-        else if(!free && cy > top + 1 && cy < stopUp - 1) to = prevY <= top + 1 ? top : stopUp;
-        if(to !== null){ window.scrollTo(0, to); prevY = to; count = 0; return; }
-      }
-      prevY = cy;
-    }
-    if(window.gsap) gsap.ticker.add(clamp);
-    else window.addEventListener('scroll', clamp, { passive:true });
   })();
 
   // 둘러보기: 자동 슬라이드 (가운데 = 메인, 양옆 = 작은 카드)

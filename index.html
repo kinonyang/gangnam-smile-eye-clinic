@@ -211,6 +211,9 @@
     -webkit-backdrop-filter:blur(6px);
     transition:background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease;
   }
+  /* 하단 고정바가 떠 있는 동안 GNB는 위로 숨김 */
+  .site-header{transition:background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease, transform .4s cubic-bezier(.22,1,.36,1);}
+  .site-header.is-hidden{transform:translateY(-100%);box-shadow:none;}
   .site-header.is-scrolled{
     background:rgba(255,255,255,0.08);
     backdrop-filter:blur(8px);
@@ -219,6 +222,12 @@
   }
   .site-header .brand-logo{height:16px;transition:opacity .2s ease;}
   .site-header .btn-primary{/*margin-right:10px;*/}
+  /* 모바일(터치): GNB 상담 버튼을 눌러도 화살표·그림자 변화 없이 그대로 */
+  .site-header .btn-primary{-webkit-tap-highlight-color:transparent;}
+  @media (max-width:899px), (hover:none){
+    .site-header .btn-primary,.site-header .btn-primary:hover,.site-header .btn-primary:active{box-shadow:0 5px 10px rgba(0,32,255,0.28);transform:none;}
+    .site-header .btn-primary:hover .btn-arrow{width:0;margin-left:0;opacity:0;transform:translateX(-4px);}
+  }
 
   main{padding-top:0;}
 
@@ -296,7 +305,7 @@
     position:relative;
     z-index:2;
     /* hero-image is 100vw wide at 3:4 ratio -> height = 133.33vw; cover 40% of it so 60% stays visible */
-    margin-top:-52vw;
+    margin-top:-40vw; /* 모바일: 상담 카드를 조금 아래로 */
   }
   .consult .head p.small{font-size:13px;font-weight:300;color:#fff;opacity:.85;margin:8px 0 0;}
   .consult .title{font-size:22px;font-weight:700;line-height:1.3;margin:0;}
@@ -929,6 +938,125 @@
   }
   .pc-only-break{display:none;}
   @media (min-width:900px){ .pc-only-break{display:inline;} }
+
+  /* ============================================================
+     하단 고정바 (QUICK BAR)
+     - PC: 이름·연락처·동의·상담신청을 한 줄로
+     - 모바일: [오시는 길] [무료로 상담받기] 버튼 2개
+     - 첫 상담 카드를 지나면 나타나고, 맨 아래 상담신청 섹션이 보이면 숨김
+     ============================================================ */
+  .quickbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:90;
+    background:rgba(21,26,63,.96);color:#fff;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 -6px 20px rgba(0,0,0,.18);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    transform:translateY(110%);transition:transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .quickbar.is-visible{transform:translateY(0);}
+  .quickbar-pc{display:none;}
+  .quickbar-m{display:flex;gap:8px;}
+  .quickbar-m a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:12px;
+    font-size:16px;font-weight:700;-webkit-tap-highlight-color:transparent;}
+  .quickbar-m .qb-map{flex:0 0 58px;flex-direction:column;gap:2px;background:rgba(255,255,255,.12);color:#fff;font-size:10px;font-weight:500;}
+  .quickbar-m .qb-map img{width:18px;height:18px;filter:brightness(0) invert(1);}
+  .quickbar-m .qb-tel-m{flex:1;background:#fff;color:var(--ink);gap:8px;justify-content:center;}
+  .quickbar-m .qb-tel-m svg{width:20px;height:20px;color:var(--primary);flex-shrink:0;}
+  .quickbar-m .qb-tel-m span{display:flex;flex-direction:column;line-height:1.2;text-align:left;}
+  .quickbar-m .qb-tel-m small{font-size:11px;font-weight:500;color:var(--gray);}
+  .quickbar-m .qb-tel-m b{font-size:15px;font-weight:800;letter-spacing:-.2px;}
+  .quickbar-m .qb-consult{flex:1;background:var(--primary);color:#fff;font-size:15px;}
+  body.has-quickbar .btn-top{bottom:calc(84px + env(safe-area-inset-bottom));transition:bottom .45s cubic-bezier(.22,1,.36,1);}
+  .site-footer{padding-bottom:96px;}
+
+  @media (min-width:900px){
+    .quickbar{padding:14px 40px;}
+    .quickbar-m{display:none;}
+    .quickbar-pc{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;}
+    .qb-title{flex-shrink:0;font-size:19px;font-weight:700;line-height:1.3;margin:0;}
+    .qb-title span{color:var(--yellow);}
+    .qb-tel{flex-shrink:0;display:flex;align-items:center;gap:10px;color:#fff;padding-left:22px;border-left:1px solid rgba(255,255,255,.25);}
+    .qb-tel svg{width:22px;height:22px;color:var(--yellow);}
+    .qb-tel span{display:flex;flex-direction:column;line-height:1.25;}
+    .qb-tel small{font-size:12px;color:rgba(255,255,255,.75);}
+    .qb-tel b{font-size:19px;font-weight:800;letter-spacing:-.2px;}
+    .qb-fields{flex:1;display:flex;gap:10px;min-width:0;}
+    .qb-fields input{flex:1;min-width:0;height:46px;border:none;border-radius:10px;padding:0 16px;font-size:15px;color:var(--ink);background:#fff;}
+    .qb-fields input::placeholder{color:var(--gray-60);}
+    .qb-agree{flex-shrink:0;display:flex;align-items:center;gap:6px;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap;cursor:pointer;}
+    .qb-agree input{width:16px;height:16px;accent-color:var(--primary);margin:0;}
+    .qb-agree a{color:#fff;text-decoration:underline;}
+    .qb-submit{flex-shrink:0;height:46px;padding:0 26px;border-radius:10px;background:var(--primary);color:#fff;font-size:16px;font-weight:700;
+      transition:background .2s ease;}
+    .qb-submit:hover{background:var(--primary-deep);}
+    body.has-quickbar .btn-top{bottom:100px;}
+    .site-footer{padding-bottom:100px;}
+  }
+  @media (min-width:900px) and (max-width:1279px){
+    .qb-title{display:none;}
+    .qb-tel{padding-left:0;border-left:none;}
+  }
+
+  /* ============================================================
+     수술 비용 안내 (PRICE)
+     ============================================================ */
+  .price{background:var(--bg-soft);padding:70px 20px 80px;}
+  .price .inner{max-width:1004px;margin:0 auto;}
+  .price em{font-style:normal;color:var(--pink);}
+  .price-pc{display:none;}
+  /* 모바일: 탭 + 카드 (정상가 / 제휴혜택가 / 당일혜택가) */
+  .pm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px;}
+  .pm-tab{height:42px;padding:0 4px;white-space:nowrap;letter-spacing:-.3px;border-radius:21px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--gray);
+    -webkit-tap-highlight-color:transparent;transition:background .25s ease,color .25s ease,border-color .25s ease;}
+  .pm-tab.is-active{background:var(--primary);border-color:var(--primary);color:#fff;}
+  .pm-panel{list-style:none;margin:16px 0 0;padding:0;display:none;flex-direction:column;gap:10px;}
+  .pm-panel.is-active{display:flex;animation:pmIn .45s ease;}
+  @keyframes pmIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .pm-card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(17,17,17,.05);}
+  .pm-name{margin:0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.35;}
+  .pm-name em{white-space:nowrap;}
+  .pm-sub{margin:4px 0 0;font-size:12px;color:var(--gray);line-height:1.4;}
+  .pm-prices{margin:12px 0 0;padding-top:12px;border-top:1px solid #efeff3;display:flex;flex-direction:column;gap:4px;}
+  .pm-row{display:flex;align-items:baseline;justify-content:space-between;}
+  .pm-row dt{font-size:13px;color:var(--gray);}
+  .pm-row dd{margin:0;font-size:14px;color:var(--gray);}
+  .pm-row s{color:var(--gray-60);}
+  .pm-row.pm-today dt{color:var(--primary);font-weight:700;}
+  .pm-row.pm-today dd{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-.3px;}
+  .price-cta{margin-top:28px;text-align:center;}
+  .price-btn{box-shadow:0 6px 14px rgba(0,32,255,.25);}
+
+  @media (min-width:900px){
+    .price{padding:120px 40px;}
+    .price-m{display:none;}
+    .price-pc{display:block;margin-top:32px;}
+    .price-table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;}
+    .price-table thead th{background:#151a3f;color:#fff;font-size:15px;font-weight:500;padding:14px 12px;text-align:center;}
+    .price-table thead th:first-child{text-align:left;padding-left:30px;border-top-left-radius:16px;}
+    .price-table thead th:last-child{border-top-right-radius:16px;}
+    .price-table th[scope="row"]{text-align:left;padding:11px 30px;font-weight:600;color:var(--ink);background:#fff;}
+    .price-table td{text-align:center;color:#555;padding:11px 12px;background:#fff;}
+    .price-table td.pt-today{background:var(--primary);color:#fff;font-size:16px;font-weight:700;width:136px;}
+    .price-table tbody tr > *{border-bottom:1px solid #ececf1;}
+    .price-table tbody tr > td.pt-today{border-bottom-color:rgba(255,255,255,.25);}
+    .price-table tbody tr:last-child > *{border-bottom:none;}
+    /* 묶음 사이 간격 */
+    .price-table tbody + tbody tr:first-child > *{border-top:9px solid var(--bg-soft);}
+    .price-table tbody:last-child tr:last-child th{border-bottom-left-radius:16px;}
+    .price-table tbody:last-child tr:last-child td:last-child{border-bottom-right-radius:16px;}
+    .pt-name{display:inline-flex;align-items:center;gap:6px;}
+    /* 수술명 옆 ? 툴팁 */
+    .pt-q{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;
+      background:#151a3f;color:#fff;font-size:11px;font-weight:700;cursor:help;outline:none;}
+    .pt-tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);white-space:nowrap;
+      background:#151a3f;color:#fff;font-size:13px;font-weight:500;line-height:1.4;padding:8px 12px;border-radius:8px;
+      box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0;visibility:hidden;pointer-events:none;z-index:5;
+      transition:opacity .2s ease,transform .2s ease,visibility .2s;}
+    .pt-tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#151a3f;}
+    .pt-q:hover .pt-tip,.pt-q:focus .pt-tip{opacity:1;visibility:visible;transform:translate(-50%,0);}
+    .price-cta{margin-top:36px;}
+    .price-btn{width:auto;min-width:270px;padding:16px 40px;}
+  }
 </style>
 </head>
 <body>
@@ -1151,6 +1279,157 @@
         </a>
       </li>
     </ul>
+  </section>
+
+  <!-- PRICE / 수술 비용 안내 -->
+  <section class="price" id="price">
+    <div class="inner">
+      <p class="eyebrow reveal-up">PRICE</p>
+      <h2 class="heading reveal-up">강남스마일안과<br /> 수술 비용 안내</h2>
+      <div class="price-pc reveal-up">
+      <table class="price-table">
+        <caption class="sr-only">라식 / 라섹 / 스마일 / 프로 / 렌즈삽입술 / 백내장 수술 비용</caption>
+        <thead><tr><th scope="col">수술명</th><th scope="col">정상가</th><th scope="col">네이버/홈페이지</th><th scope="col">제휴가</th><th scope="col">당일 제휴가</th></tr></thead>
+        <tbody class="pt-group">
+          <tr><th scope="row"><span class="pt-name">베이직 라식</span></th><td>109만원</td><td>89만원</td><td>69만원</td><td class="pt-today">59만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">프리미엄 라식<span class="pt-q" tabindex="0" aria-describedby="ptTip1">?<span class="pt-tip" role="tooltip" id="ptTip1">각막강화+자가혈청</span></span></span></th><td>199만원</td><td>149만원</td><td>139만원</td><td class="pt-today">129만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">코웨이브 프리미엄 라식<span class="pt-q" tabindex="0" aria-describedby="ptTip2">?<span class="pt-tip" role="tooltip" id="ptTip2">각막강화+자가혈청+각막 맞춤형 교정</span></span></span></th><td>245만원</td><td>179만원</td><td>169만원</td><td class="pt-today">159만원</td></tr>
+        </tbody>
+        <tbody class="pt-group">
+          <tr><th scope="row"><span class="pt-name">베이직 라섹</span></th><td>109만원</td><td>89만원</td><td>69만원</td><td class="pt-today">59만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">올레이저 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip3">?<span class="pt-tip" role="tooltip" id="ptTip3">자가혈청</span></span></span></th><td>170만원</td><td>129만원</td><td>119만원</td><td class="pt-today">109만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">프리미엄 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip4">?<span class="pt-tip" role="tooltip" id="ptTip4">각막강화+자가혈청</span></span></span></th><td>199만원</td><td>149만원</td><td>139만원</td><td class="pt-today">129만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">코웨이브 프리미엄 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip5">?<span class="pt-tip" role="tooltip" id="ptTip5">각막강화+자가혈청+ 스마트코웨이브+ 각막 맞춤형 교정</span></span></span></th><td>245만원</td><td>179만원</td><td>169만원</td><td class="pt-today">159만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">투데이 라섹 <em>스피드업</em></span></th><td>290만원</td><td>220만원</td><td>200만원</td><td class="pt-today">180만원</td></tr>
+        </tbody>
+        <tbody class="pt-group">
+          <tr><th scope="row"><span class="pt-name">뉴스마일라식<em>(5세대)</em></span></th><td>300만원</td><td>215만원</td><td>205만원</td><td class="pt-today">195만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">뉴스마일프로<em>(6세대)</em></span></th><td>570만원</td><td>400만원</td><td>380만원</td><td class="pt-today">350만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">안내렌즈삽입술</span></th><td>510만원</td><td>410만원</td><td>378만원</td><td class="pt-today">378만원</td></tr>
+        </tbody>
+        <tbody class="pt-group">
+          <tr><th scope="row"><span class="pt-name">일반 백내장 (단초점) <em>*단안기준</em></span></th><td>255만원</td><td>25만원~</td><td class="pt-today" colspan="2">25만원~</td></tr>
+          <tr><th scope="row"><span class="pt-name">노안 백내장 (다초점) <em>*단안기준</em></span></th><td>305만원</td><td>150만원~</td><td class="pt-today" colspan="2">125만원~</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="price-m reveal-up">
+        <div class="pm-tabs" role="tablist"><button type="button" role="tab" class="pm-tab is-active" data-tab="lasik" aria-selected="true">라식</button><button type="button" role="tab" class="pm-tab" data-tab="lasek" aria-selected="false">라섹</button><button type="button" role="tab" class="pm-tab" data-tab="smile" aria-selected="false">스마일·렌즈</button><button type="button" role="tab" class="pm-tab" data-tab="cataract" aria-selected="false">백내장</button></div>
+        <ul class="pm-panel is-active" role="tabpanel" data-panel="lasik">
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">베이직 라식</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>109만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>69만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>59만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">프리미엄 라식</p><p class="pm-sub">각막강화+자가혈청</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>199만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>139만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>129만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">코웨이브 프리미엄 라식</p><p class="pm-sub">각막강화+자가혈청+각막 맞춤형 교정</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>245만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>169만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>159만원</dd></div>
+            </dl>
+          </li>
+        </ul>
+<ul class="pm-panel" role="tabpanel" data-panel="lasek">
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">베이직 라섹</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>109만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>69만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>59만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">올레이저 라섹</p><p class="pm-sub">자가혈청</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>170만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>119만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>109만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">프리미엄 라섹</p><p class="pm-sub">각막강화+자가혈청</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>199만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>139만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>129만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">코웨이브 프리미엄 라섹</p><p class="pm-sub">각막강화+자가혈청+ 스마트코웨이브+ 각막 맞춤형 교정</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>245만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>169만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>159만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">투데이 라섹 <em>스피드업</em></p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>290만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>200만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>180만원</dd></div>
+            </dl>
+          </li>
+        </ul>
+<ul class="pm-panel" role="tabpanel" data-panel="smile">
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">뉴스마일라식<em>(5세대)</em></p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>300만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>205만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>195만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">뉴스마일프로<em>(6세대)</em></p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>570만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>380만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>350만원</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">안내렌즈삽입술</p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>510만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>378만원</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>378만원</dd></div>
+            </dl>
+          </li>
+        </ul>
+<ul class="pm-panel" role="tabpanel" data-panel="cataract">
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">일반 백내장 (단초점) <em>*단안기준</em></p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>255만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>25만원~</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>25만원~</dd></div>
+            </dl>
+          </li>
+          <li class="pm-card">
+            <div class="pm-head"><p class="pm-name">노안 백내장 (다초점) <em>*단안기준</em></p></div>
+            <dl class="pm-prices">
+              <div class="pm-row"><dt>정상가</dt><dd><s>305만원</s></dd></div>
+              <div class="pm-row"><dt>제휴혜택가</dt><dd>125만원~</dd></div>
+              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>125만원~</dd></div>
+            </dl>
+          </li>
+        </ul>
+      </div>
+      <div class="price-cta reveal-up"><a href="#reservation" class="btn-block price-btn"><span class="btn-label">당일제휴가로 상담받기</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a></div>
+    </div>
   </section>
 
   <!-- SMILE LASIK -->
@@ -1442,6 +1721,24 @@
 </div>
 </div>
 <!-- /GSAP ScrollSmoother content -->
+
+<!-- 하단 고정바 -->
+<div class="quickbar" id="quickbar" aria-label="빠른 상담 신청">
+  <form class="quickbar-pc" onsubmit="return handleConsultSubmit(event)">
+    <p class="qb-title">지금 바로 <span>무료 상담</span> 신청하세요</p>
+    <a class="qb-tel" href="tel:01055900982"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>총괄이사 김병관</small><b>010.5590.0982</b></span></a>
+    <div class="qb-fields">
+      <input type="text" name="name" placeholder="이름" aria-label="이름" required />
+      <input type="tel" name="phone" placeholder="연락처 (- 없이)" aria-label="연락처" pattern="[0-9]{9,11}" required />
+    </div>
+    <label class="qb-agree"><input type="checkbox" required /> 개인정보 수집·이용 동의 <a href="#" onclick="return openPrivacyModal(event)">보기</a></label>
+    <button type="submit" class="qb-submit">무료로 상담받기</button>
+  </form>
+  <div class="quickbar-m">
+    <a class="qb-tel-m" href="tel:01055900982"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><small>총괄이사 김병관</small><b>010.5590.0982</b></span></a>
+    <a class="qb-consult" href="#reservation">무료로 상담받기</a>
+  </div>
+</div>
 
 <button type="button" class="btn-top" id="btnTop" aria-label="맨 위로 이동">
   <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1856,6 +2153,43 @@
 
     layout();
     if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+  })();
+
+  // 하단 고정바: 첫 상담 카드를 지나면 보이고, 맨 아래 상담신청 섹션이 화면에 들어오면 숨김
+  (function(){
+    const bar = document.getElementById('quickbar');
+    if(!bar) return;
+    const first = document.getElementById('consult');
+    const last = document.getElementById('reservation');
+    let ticking = false;
+    function update(){
+      ticking = false;
+      const vh = window.innerHeight;
+      const passedFirst = first ? first.getBoundingClientRect().bottom < 0 : window.scrollY > vh * .5;
+      const atLast = last ? last.getBoundingClientRect().top < vh * .85 : false;
+      const show = passedFirst && !atLast;
+      bar.classList.toggle('is-visible', show);
+      document.body.classList.toggle('has-quickbar', show);
+      // 하단 고정바가 떠 있으면 GNB 숨김, 없으면 GNB 표시
+      const header = document.querySelector('.site-header');
+      if(header) header.classList.toggle('is-hidden', show);
+    }
+    function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll);
+    if(window.gsap) gsap.ticker.add(update);   // ScrollSmoother 사용 시 화면 위치 기준으로 갱신
+    update();
+  })();
+
+
+  // 수술 비용 모바일 탭
+  (function(){
+    const tabs = Array.from(document.querySelectorAll('.pm-tab'));
+    const panels = Array.from(document.querySelectorAll('.pm-panel'));
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { const on = x === t; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      panels.forEach(p => p.classList.toggle('is-active', p.dataset.panel === t.dataset.tab));
+    }));
   })();
 </script>
 

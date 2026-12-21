@@ -954,6 +954,10 @@
     transform:translateY(110%);transition:transform .45s cubic-bezier(.22,1,.36,1);
   }
   .quickbar.is-visible{transform:translateY(0);}
+  /* 모바일: 고정 요소의 배경 블러(backdrop-filter)는 스크롤 시 매 프레임 다시 그려져 버벅임 → 끔 */
+  @media (max-width:899px){
+    .site-header,.site-header.is-scrolled,.quickbar{backdrop-filter:none;-webkit-backdrop-filter:none;}
+  }
   .quickbar-pc{display:none;}
   .quickbar-m{display:flex;gap:8px;}
   .quickbar-m a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:50px;border-radius:12px;
@@ -1788,15 +1792,16 @@
   var smoother = null;
   var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if(!prefersReducedMotion && window.gsap && window.ScrollSmoother && document.getElementById('smooth-wrapper')){
+  // 모바일/터치 기기에서는 ScrollSmoother를 쓰지 않고 브라우저 기본(네이티브) 스크롤을 사용 → 버벅임 방지
+  var isTouchDevice = !window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!prefersReducedMotion && !isTouchDevice && window.gsap && window.ScrollSmoother && document.getElementById('smooth-wrapper')){
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
     smoother = ScrollSmoother.create({
       wrapper:'#smooth-wrapper',
       content:'#smooth-content',
       smooth:1.2,          // 스크롤이 목표 위치를 따라잡는 데 걸리는 시간(초)
       effects:true,         // 필요 시 data-speed / data-lag 속성 사용 가능
-      smoothTouch:0.1,      // 모바일 터치 스크롤은 가볍게만 스무딩
-      normalizeScroll:true  // 모바일 주소창 표시/숨김 등으로 인한 스크롤 튐 방지
+      normalizeScroll:true
     });
   }
 
@@ -2161,23 +2166,25 @@
     if(!bar) return;
     const first = document.getElementById('consult');
     const last = document.getElementById('reservation');
-    let ticking = false;
+    let ticking = false, lastShow = null;
+    const header = document.querySelector('.site-header');
     function update(){
       ticking = false;
       const vh = window.innerHeight;
       const passedFirst = first ? first.getBoundingClientRect().bottom < 0 : window.scrollY > vh * .5;
       const atLast = last ? last.getBoundingClientRect().top < vh * .85 : false;
       const show = passedFirst && !atLast;
+      if(show === lastShow) return;   // 상태가 바뀔 때만 DOM 변경
+      lastShow = show;
       bar.classList.toggle('is-visible', show);
       document.body.classList.toggle('has-quickbar', show);
       // 하단 고정바가 떠 있으면 GNB 숨김, 없으면 GNB 표시
-      const header = document.querySelector('.site-header');
       if(header) header.classList.toggle('is-hidden', show);
     }
     function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive:true });
     window.addEventListener('resize', onScroll);
-    if(window.gsap) gsap.ticker.add(update);   // ScrollSmoother 사용 시 화면 위치 기준으로 갱신
+    if(window.smoother && window.gsap) gsap.ticker.add(update);   // PC(ScrollSmoother 사용 시)만 매 프레임 갱신
     update();
   })();
 

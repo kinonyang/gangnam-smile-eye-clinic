@@ -1027,6 +1027,7 @@
   .pm-row s{color:var(--gray-60);}
   .pm-row.pm-today dt{color:var(--primary);font-weight:700;}
   .pm-row.pm-today dd{font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-.3px;}
+  .pm-row.pm-ask dd{font-size:17px;}
   .price-cta{margin-top:28px;text-align:center;}
   .price-btn{box-shadow:0 6px 14px rgba(0,32,255,.25);}
 
@@ -1043,6 +1044,7 @@
     .price-table td.pt-today{background:var(--primary);color:#fff;font-size:16px;font-weight:700;width:136px;}
     .price-table tbody tr > *{border-bottom:1px solid #ececf1;}
     .price-table tbody tr > td.pt-today{border-bottom-color:rgba(255,255,255,.25);}
+    .price-table tbody tr > td.pt-today[rowspan]{border-bottom:none;}
     .price-table tbody tr:last-child > *{border-bottom:none;}
     /* 묶음 사이 간격 */
     .price-table tbody + tbody tr:first-child > *{border-top:9px solid var(--bg-soft);}
@@ -1304,12 +1306,12 @@
           <tr><th scope="row"><span class="pt-name">올레이저 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip3">?<span class="pt-tip" role="tooltip" id="ptTip3">자가혈청</span></span></span></th><td>170만원</td><td>129만원</td><td>119만원</td><td class="pt-today">109만원</td></tr>
           <tr><th scope="row"><span class="pt-name">프리미엄 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip4">?<span class="pt-tip" role="tooltip" id="ptTip4">각막강화+자가혈청</span></span></span></th><td>199만원</td><td>149만원</td><td>139만원</td><td class="pt-today">129만원</td></tr>
           <tr><th scope="row"><span class="pt-name">코웨이브 프리미엄 라섹<span class="pt-q" tabindex="0" aria-describedby="ptTip5">?<span class="pt-tip" role="tooltip" id="ptTip5">각막강화+자가혈청+ 스마트코웨이브+ 각막 맞춤형 교정</span></span></span></th><td>245만원</td><td>179만원</td><td>169만원</td><td class="pt-today">159만원</td></tr>
-          <tr><th scope="row"><span class="pt-name">투데이 라섹 <em>스피드업</em></span></th><td>290만원</td><td>220만원</td><td>200만원</td><td class="pt-today">180만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">투데이 라섹 <em>스피드업</em></span></th><td>290만원</td><td>220만원</td><td>200만원</td><td class="pt-today pt-ask">담당자문의</td></tr>
         </tbody>
         <tbody class="pt-group">
-          <tr><th scope="row"><span class="pt-name">뉴스마일라식<em>(5세대)</em></span></th><td>300만원</td><td>215만원</td><td>205만원</td><td class="pt-today">195만원</td></tr>
-          <tr><th scope="row"><span class="pt-name">뉴스마일프로<em>(6세대)</em></span></th><td>570만원</td><td>400만원</td><td>380만원</td><td class="pt-today">350만원</td></tr>
-          <tr><th scope="row"><span class="pt-name">안내렌즈삽입술</span></th><td>510만원</td><td>410만원</td><td>378만원</td><td class="pt-today">378만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">뉴스마일라식<em>(5세대)</em></span></th><td>300만원</td><td>215만원</td><td>205만원</td><td class="pt-today pt-ask" rowspan="3">담당자문의</td></tr>
+          <tr><th scope="row"><span class="pt-name">뉴스마일프로<em>(6세대)</em></span></th><td>570만원</td><td>400만원</td><td>380만원</td></tr>
+          <tr><th scope="row"><span class="pt-name">안내렌즈삽입술</span></th><td>510만원</td><td>410만원</td><td>378만원</td></tr>
         </tbody>
         <tbody class="pt-group">
           <tr><th scope="row"><span class="pt-name">일반 백내장 (단초점) <em>*단안기준</em></span></th><td>255만원</td><td>25만원~</td><td class="pt-today" colspan="2">25만원~</td></tr>
@@ -1383,7 +1385,7 @@
             <dl class="pm-prices">
               <div class="pm-row"><dt>정상가</dt><dd><s>290만원</s></dd></div>
               <div class="pm-row"><dt>제휴혜택가</dt><dd>200만원</dd></div>
-              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>180만원</dd></div>
+              <div class="pm-row pm-today pm-ask"><dt>당일혜택가</dt><dd>담당자문의</dd></div>
             </dl>
           </li>
         </ul>
@@ -1393,7 +1395,7 @@
             <dl class="pm-prices">
               <div class="pm-row"><dt>정상가</dt><dd><s>300만원</s></dd></div>
               <div class="pm-row"><dt>제휴혜택가</dt><dd>205만원</dd></div>
-              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>195만원</dd></div>
+              <div class="pm-row pm-today pm-ask"><dt>당일혜택가</dt><dd>담당자문의</dd></div>
             </dl>
           </li>
           <li class="pm-card">
@@ -1401,7 +1403,7 @@
             <dl class="pm-prices">
               <div class="pm-row"><dt>정상가</dt><dd><s>570만원</s></dd></div>
               <div class="pm-row"><dt>제휴혜택가</dt><dd>380만원</dd></div>
-              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>350만원</dd></div>
+              <div class="pm-row pm-today pm-ask"><dt>당일혜택가</dt><dd>담당자문의</dd></div>
             </dl>
           </li>
           <li class="pm-card">
@@ -1409,7 +1411,7 @@
             <dl class="pm-prices">
               <div class="pm-row"><dt>정상가</dt><dd><s>510만원</s></dd></div>
               <div class="pm-row"><dt>제휴혜택가</dt><dd>378만원</dd></div>
-              <div class="pm-row pm-today"><dt>당일혜택가</dt><dd>378만원</dd></div>
+              <div class="pm-row pm-today pm-ask"><dt>당일혜택가</dt><dd>담당자문의</dd></div>
             </dl>
           </li>
         </ul>

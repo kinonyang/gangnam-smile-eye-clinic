@@ -1,0 +1,56 @@
+/* 서브페이지 예약 섹션: 홈페이지 온라인 예약 영역의 원 그래픽·세로선 효과·폼 배치를 사용 */
+.reserve{position:relative;overflow:hidden;background:#FAFAFA;color:#1A1A1A;}
+.reserve-art{position:relative;height:234px;overflow:hidden;}
+.reserve-lines{position:absolute;inset:0;display:flex;}
+.reserve-lines span{flex:0 0 5px;height:0;border-right:1px solid #E1E1E1;transition:height 2s cubic-bezier(.87,0,.13,1);}
+.reserve.is-drawn .reserve-lines span{height:100%;}
+.reserve-art img{position:absolute;left:50%;top:50%;width:auto;height:calc(100% - 36px);max-width:none;transform:translate(-50%,-50%);}
+.reserve-body{padding:35px 20px 60px;}
+.reserve-title{margin:0;font-size:22px;font-weight:600;line-height:1.45;}
+.reserve-title span{color:var(--primary);}
+.reserve-sub{margin:8px 0 0;font-size:14px;font-weight:300;}
+.reserve-fields{margin-top:18px;border-top:1px solid #9A9A9A;}
+.reserve-field{display:flex;align-items:center;height:52px;border-bottom:1px solid rgba(154,154,154,.2);transition:border-color .3s ease;}
+.reserve-field:focus-within{border-color:#1A1A1A;}
+.reserve-field label{flex:0 0 96px;font-size:15px;font-weight:400;opacity:.7;}
+.reserve-field input{flex:1;min-width:0;height:100%;padding:0;border:0;border-radius:0;background:none;outline:0;font-size:16px;font-weight:400;color:#1A1A1A;}
+.reserve-field input::placeholder{color:#767676;font-weight:300;opacity:1;}
+.reserve-bottom{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:28px;margin-top:22px;}
+.reserve-submit{padding:14px 28px;border:1px solid #9A9A9A;border-radius:0;background:none;font-size:15px;font-weight:600;line-height:1.4;color:#1A1A1A;cursor:pointer;transition:background-color .3s ease,border-color .3s ease,color .3s ease;}
+.reserve-submit:focus-visible{outline:2px solid #1A1A1A;outline-offset:3px;}
+/* 동의 체크는 랜딩페이지(.consult-agree) 디자인을 그대로 사용하고 위치만 맞춤 */
+.reserve .consult-agree{flex:none;order:0;margin:0;padding:0;border:0;color:var(--ink);cursor:pointer;white-space:nowrap;}
+.reserve .consult-agree input{margin:0;border-color:#ccc;}
+.reserve .consult-agree input:checked{border-color:transparent;}
+.reserve .consult-agree input:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+.reserve .consult-agree .more{color:var(--primary);}
+.reserve-tel{margin-top:30px;}
+.reserve-tel p{margin:0;font-size:12px;opacity:.6;}
+.reserve-tel a{display:inline-block;margin-top:4px;font-size:18px;font-weight:700;color:#1A1A1A;}
+@media (hover:hover) and (pointer:fine){
+  .reserve-submit:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+}
+@media (min-width:768px){
+  .reserve{padding:0 162rem;}
+  .reserve-art{position:absolute;left:0;top:0;width:940rem;height:100%;overflow:visible;}
+  .reserve-lines{right:auto;width:773rem;overflow:hidden;}
+  .reserve-lines span{flex-basis:8rem;border-right-width:2px;}
+  .reserve-art img{left:auto;right:5rem;width:790rem;height:auto;transform:translateY(-50%);}
+  .reserve-body{position:relative;box-sizing:border-box;min-height:634rem;display:flex;flex-direction:column;justify-content:center;margin-left:50%;padding:56rem 0 56rem 60rem;}
+  .reserve-title{font-size:max(20px,26rem);}
+  .reserve-sub{margin-top:12rem;font-size:max(13px,16rem);}
+  .reserve-fields{margin-top:24rem;}
+  .reserve-field{height:max(42px,53rem);}
+  .reserve-field label{flex-basis:max(100px,164rem);font-size:max(13px,15rem);}
+  .reserve-field input{font-size:max(13px,15rem);}
+  .reserve-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;margin-top:max(30px,48rem);}
+  .reserve-submit{padding:max(10px,13rem) max(24px,32rem);font-size:max(13px,15rem);}
+  .reserve-tel{margin-top:max(30px,54rem);}
+  .reserve-tel p{font-size:max(12px,12rem);}
+  .reserve-tel a{font-size:max(16px,19rem);}
+}
+@media (prefers-reduced-motion:reduce){.reserve-lines span{transition:none !important;}}
+.reserve-submit{white-space:nowrap;}
+@media (min-width:768px) and (max-width:1099px){
+  .reserve-bottom{flex-direction:column-reverse;align-items:flex-start;}
+}

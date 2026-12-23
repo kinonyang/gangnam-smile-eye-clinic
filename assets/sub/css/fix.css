@@ -1,0 +1,25 @@
+/* 상세페이지 보정: 랜딩 폰트 통일, 등장 효과, 슬라이드 */
+.hp, .hp *{font-family:'Pretendard Variable','Pretendard',-apple-system,sans-serif;}
+.hp{position:relative;overflow-x:clip;}
+.hp [data-aos]{opacity:0;transition-property:opacity,transform;transition-timing-function:ease;}
+.hp [data-aos="fade-up"]{transform:translate3d(0,100px,0);}
+.hp [data-aos].aos-animate{opacity:1;transform:translate3d(0,0,0);} /* none이면 배경 뒤로 숨는 요소가 생김 */
+:where(.hp img, .hp video.gifv){height:auto;}
+.hp .lens_insert.evo_icl .evo-clippath{padding:0 !important;}
+.hp .evo_icl .lens-insert-top{overflow:hidden;}
+.hp .l-box .swiper-wrapper,.hp .s-box .swiper-wrapper{display:grid;}
+.hp .l-box .swiper-slide,.hp .s-box .swiper-slide{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s;}
+.hp .swiper-slide.swiper-slide-active{opacity:1;visibility:visible;}
+.hp .swiper-pagination-bullet{display:inline-block;cursor:pointer;}
+.hp .mouseover-list .subbox{display:none;}
+.hp .mouseover-list li.on .subbox{display:block;}
+@media (prefers-reduced-motion:reduce){.hp [data-aos]{opacity:1;transform:none;transition:none;}}
+.hp .con3 .pagination{z-index:5;}
+.hp .con3 .swiper-pagination-bullet{width:10px;height:10px;margin-right:10px;border-radius:50%;background:#191A1A;opacity:.2;position:relative;}
+.hp .con3 .swiper-pagination-bullet::after{content:'';position:absolute;inset:-8px -5px;}
+.hp .con3 .swiper-pagination-bullet-active{background:#0B1EA8;opacity:1;}
+
+/* 상담 유도 섹션과 예약 섹션 사이 흰색 여백 */
+.hp .ll-11{padding-bottom:100px !important;background:#fff;}
+@media (max-width:767px){.hp .ll-11{padding-bottom:60px !important;}}
+.hp .ll-11 .dsContact{margin-bottom:0;}

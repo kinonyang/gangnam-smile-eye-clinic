@@ -1,0 +1,268 @@
+/* 홈페이지 본문 스타일 중 이 페이지(presbyopia-cataract.html)에 쓰이는 것만 추림. .hp 안에서만 적용 */
+
+ html { font-size: 0.0520833vw;}
+.hp { min-width: 320px; color: #1a1a1a; line-height: 1.45; word-break: break-all; word-wrap: break-word; word-break: keep-all; font-size: 16rem;  font-weight: 300; }
+.hp, .hp div, .hp ul, .hp li, .hp h1, .hp input, .hp p {margin: 0; padding: 0; -webkit-text-size-adjust: none;}
+.hp h1 {font-size: inherit; font-weight: inherit; line-height: inherit;}
+.hp img {border: 0 none;}
+.hp ul {list-style: none;}
+.hp input::-moz-focus-inner {border: 0; padding: 0;}
+.hp input { color: inherit; vertical-align: middle;}
+.hp input {
+    -webkit-appearance: none;-moz-appearance: none; border: none; background: transparent; font-size: inherit;
+}
+.hp input[type="checkbox"] { display: none;}
+.hp input::-webkit-input-placeholder{color:#a0a0a0;}
+.hp input:-moz-input-placeholder{color:#a0a0a0;}
+.hp input::-moz-input-placeholder{color:#a0a0a0;}
+.hp input:-ms-input-placeholder{color:#a0a0a0;}
+.hp img {  vertical-align: top; }
+.hp label {-ms-tap-highlight-color:rgba(0, 0, 0, 0);-moz-tap-highlight-color rgba(0, 0, 0, 0);-webkit-tap-highlight-color:rgba(0, 0, 0, 0);}
+@media screen and ( max-width:767px ){
+  html { font-size: 1px;}
+  .hp { font-size: 16px;}
+}
+.hp *{ box-sizing: border-box; outline: none !important;}
+.hp img { display: block; max-width:100%;}
+.hp ::-webkit-scrollbar{ display:none;}
+.hp .pc{ display:block;}
+.hp .m{ display: none;}
+.hp .container{ height: 100%; position: relative; padding-left: 170rem !important; padding-right: 170rem !important; }
+.hp .inner{ width: 100%; height: 100%; position: relative;}
+.hp ::selection{background: #0B1EA8; color: #fff;}
+.hp ::-moz-selection{background: #0B1EA8; color: #fff;}
+.hp .cover{ width: 100%; height: 100%; position: absolute; left: 0; top: 0; right: 0; bottom: 0; object-fit: cover;}
+.hp .btn{ cursor: pointer;}
+@media screen and ( max-width:767px){
+	.hp .m{ display: block;}
+	.hp .pc{ display: none !important;}
+	.hp .container{ padding-left: 20rem !important; padding-right: 20rem !important;}
+}
+.hp .bw-w300{font-weight: 300 !important;}
+.hp .float-clear{position: relative;}
+.hp .float-clear::after{content: ''; display: block; clear: both;}
+.hp .diagnosis .sub-nav{font-size: 15rem; display: flex; align-items: center; text-transform: uppercase; margin-bottom: 20rem; font-weight: 200; position: relative; z-index: 5;}
+.hp .diagnosis .sub-nav li{opacity: 0.4;}
+.hp .diagnosis .sub-nav.type1 li:last-child{opacity: 1;}
+.hp .diagnosis .sub-nav.type1 li:not(:last-child){position: relative; padding-right: 39rem; margin-right: 12rem;}
+.hp .diagnosis .sub-nav.type1 li:not(:last-child)::after{content: ''; position: absolute; width: 28.5rem; height:1px; background-color: #fff; opacity: 0.4; right: 0; top: 50%;}
+.hp .diagnosis .sub-nav.type1.bw li:not(:last-child)::after{background-color: #1a1a1a;}
+.hp .ll-11{background-color: #fff; color: #1A1A1A; padding: 0 !important;}
+.hp .ll-11>div{position: relative;}
+.hp .pb_c .sub-nav ~ .txt1 + p{font-weight: 200; line-height: 1.55; opacity: 0.7;}
+.hp .pb_c .pb_c-list {border-top: 1px solid rgba(228, 228, 228,0.3);}
+.hp .pb_c .pb_c-list .textbox{color: #1A1A1A;}
+.hp .pb_c .pb_c-list .textbox .title{font-size: 25rem; font-weight: 700; line-height: 1.55; margin-bottom: 32rem;}
+.hp .pb_c .pb_c-list .textbox .sub{font-size: 20rem; font-weight: 500; margin-bottom: 15rem;}
+.hp .pb_c .pb_c-list .textbox .txt{font-size: 17rem; opacity: 0.7; font-weight: 200; line-height: 1.55;}
+.hp .pb_c .pb_c-list>*{display: flex; justify-content: space-between; padding: 61rem 0; border-bottom: 1px solid rgba(228, 228, 228,0.3); flex-wrap: wrap-reverse;}
+.hp .pb_c .pb_c-list.border-2{border-top: 1px solid #e4e4e4;}
+.hp .pb_c .pb_c-list.border-2 >*{border-bottom: 1px solid #d4d4d4;}
+.hp .pb_c .pb_c-list.border-2 .imgbox li:first-child{border: 1px solid #d4d4d4; width: 460rem;}
+.hp .pb_c .pb_c-list .imgbox{display: flex;}
+.hp .pb_c .pb_c-list .imgbox li{width: 297rem; height: 283rem;  position: relative;}
+.hp .pb_c .pb_c-list .imgbox li:first-child{position: relative; border: 1px solid rgba(228, 228, 228,0.3);}
+.hp .pb_c .pb_c-list .imgbox li:first-child img{position: absolute; top: 50%; transform: translate(-50%,-50%); left: 50%;}
+.hp .pb_c .pb_c-list .imgbox li.one img{width: 310.48rem;}
+.hp .pb_c .pb_c-list .imgbox li.two img{width: 309.5rem;}
+.hp .pb_c .pb_c-list .imgbox li:not(:last-child){margin-right: 21rem;}
+.hp .pb_c .pb_c-list .imgbox li:not(:first-child) img{width: 100%; object-fit: cover; height: 100%;}
+.hp .pb_c >.top{position: relative; width: 100%; height: 100vh; color: #fff; }
+.hp .pb_c >.top .top-svg{height: 658rem; width: 100%; position: absolute; bottom: 0; left: 0; z-index: 2; animation: pb-topsvg 2s linear; stroke-dasharray: 1350;}
+.hp .pb_c >.top .textbox {position: absolute; z-index: 5; bottom: 245rem; left: 169rem;}
+.hp .pb_c >.top .textbox .txt1{font-size: 45rem; font-weight: 500; line-height: 1.5; margin-bottom: 30rem;}
+.hp .pb_c >.top .textbox .txt1 + p{opacity: 0.7; line-height: 1.6; font-size: 18rem; font-weight: 200;}
+.hp .pb_c >.top .backimg{width: 100%; height: 100%; position: absolute; top: 0; left: 0; object-fit: cover;}
+.hp .pb_c >.top .time{color: #fff; position: absolute; z-index: 15; left: 150rem; bottom: 535rem; white-space: nowrap;}
+.hp .pb_c >.top .time ul{display: flex; text-align: center;}
+.hp .pb_c >.top .time li{position: relative; width: 100rem;}
+.hp .pb_c >.top .time li:last-child{width: 153rem;}
+.hp .pb_c >.top .time li:not(:last-child){margin-right: 28rem;}
+.hp .pb_c >.top .time li:not(:last-child)::after{content: ''; position: absolute; background: url("../img/time-icon.webp") no-repeat; background-size: contain; background-position: right center; width: 7rem; height: 33.71rem; top: 50%; transform: translateY(-50%); right: -16rem;}
+.hp .pb_c >.top .time p{font-size: 85rem; line-height: 1; font-weight: 200;}
+.hp .pb_c >.top .time span{font-size: 14rem; text-transform: uppercase; position: absolute; bottom: -14rem; width: 100%; left: 50%; opacity: 0.8; font-weight: 100; transform: translateX(-50%);}
+@keyframes pb-topsvg {
+  0%{stroke-dashoffset: -1350;}
+  100%{stroke-dashoffset: 0;}
+}
+.hp .presbyopia .con1{background-color: #1A1A1A; color: #fff; padding: 150rem 0;}
+.hp .presbyopia .txt1{ font-size: 30rem; font-weight: 500; line-height: 1.45; margin-bottom: 45rem;}
+.hp .presbyopia .txt2{ font-size: 18rem; font-weight: 200;}
+.hp .presbyopia .con1 .graph{width: 702rem; margin: -180rem 0 0 auto;}
+.hp .presbyopia .con1 .graph .area{width: 100%; height: 376rem; position: relative;}
+.hp .presbyopia .con1 .graph .area .back{width: 100%; margin: 0 0 0 auto;}
+.hp .presbyopia .con1 .graph .area .back li{width: 100%; height: 55rem; padding-left: 80rem; position: relative;}
+.hp .presbyopia .con1 .graph .area .back li::before{content: ''; position: absolute; top: 0; right: 0; width: calc(100% - 80rem); height:1px; border-top:1px dashed rgba(255,255,255,0.3);}
+.hp .presbyopia .con1 .graph .area .back li span{width: 80rem; font-size: 18rem; font-weight: 100; position: absolute; left: 0; top: -13rem;  opacity: 0.9;}
+.hp .presbyopia .con1 .graph .area .bar-box{width:calc(100% - 80rem); height: 100%; display: flex; text-align: center; position: absolute; bottom: 46rem; right: 0; align-items: flex-end;}
+.hp .presbyopia .con1 .graph .area .bar-box li{width: calc(100%/3); position: relative; overflow: hidden; padding-top: 35rem;}
+.hp .presbyopia .con1 .graph .area .bar-box li p{font-size: 21rem; font-weight: 450; position: absolute; top: 0; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 300ms ease; transition-delay: 400ms;}
+.hp .presbyopia .con1.on .graph .area .bar-box li p{opacity: 1; font-weight: 200;}
+.hp .presbyopia .con1 .graph .area .bar-box li div{width: 20.45rem; background-color: #0B1EA8; height: 100%; margin: 0 auto;  transform: translateY(0);}
+.hp .presbyopia .con1.on .graph .area .bar-box li div{height: 100%; animation: graph 450ms linear; animation-fill-mode: forwards; }
+.hp .presbyopia .con1 .graph .area .year{width: calc(100% - 80rem); display: flex; font-size: 18rem; font-weight: 100; position: absolute; bottom: 0; right: 0;}
+.hp .presbyopia .con1 .graph .area .year li{width: calc(100%/3); text-align: center;}
+.hp .presbyopia .con1 .graph .area .bar-box li:nth-child(1){height: 33%; }
+.hp .presbyopia .con1 .graph .area .bar-box li:nth-child(2){height: 64%; }
+.hp .presbyopia .con1 .graph .area .bar-box li:nth-child(3){height: 98%;}
+.hp .presbyopia .con1 .graph .area .bar-box li:nth-child(1) div{opacity: 0.4;}
+.hp .presbyopia .con1 .graph .area .bar-box li:nth-child(2) div{opacity: 0.7;}
+@keyframes graph {
+  0%{transform: translateY(100%);}
+  100%{transform: translateY(0);}
+}
+.hp .presbyopia .con1 .graph >p{font-size: 14rem; margin-top: 30rem; opacity: 0.5; font-weight: 100;}
+.hp .presbyopia .con2{padding: 150rem 0;}
+.hp .presbyopia .con2 .sub-nav{color: #1A1A1A;}
+.hp .presbyopia .con2 .right{margin: 96rem 0 27rem auto; width: 526rem; font-size: 18rem; opacity: 0.7;}
+.hp .presbyopia .con3{height: 100vh;}
+.hp .presbyopia .con3 ul{height: 100%;}
+.hp .presbyopia .con3 ul > *{float: left; width: 50%; height: 100%; text-align: center; position: relative; color: #fff;}
+.hp .presbyopia .con3 ul .title{font-size: 25rem; margin-bottom: 6rem; z-index: 3;}
+.hp .presbyopia .con3 ul .textbox{position: absolute; width: 100%; top: 87rem; left: 0; z-index: 3;}
+.hp .presbyopia .con3 ul .textbox .sub{font-size: 17rem; opacity: 0.7; font-weight: 200;}
+.hp .presbyopia .con3 ul li > .title{position: absolute; bottom: 60rem; display: inline-block; border:1px solid #fff; border-radius: 22rem; padding: 6.6rem 42rem; left: 50%; transform: translateX(-50%); font-size: 20rem; transition:.3s ease;}
+.hp .presbyopia .con3 ul li{ background-repeat: no-repeat; background-position: center; background-size: cover; position: relative; overflow: hidden;}
+.hp .presbyopia .con3 ul li:nth-child(1){background-image: url("../img/presbyopia-05.webp");}
+.hp .presbyopia .con3 ul li:nth-child(2){background-image: url("../img/presbyopia-06.webp");}
+.hp .presbyopia .con3 ul li.mobile:nth-child(1){background-image: url("../img/presbyopia-05_mHover.webp");}
+.hp .presbyopia .con3 ul li.mobile:nth-child(2){background-image: url("../img/presbyopia-06_mHover.webp");}
+.hp .presbyopia .con3 ul li:before{content: attr(data-before); position: absolute; top: 0; left: 0; width: 1000rem; height: 100%; z-index: 1; transition: 250ms ease; backdrop-filter: blur(0);}
+@media (min-width:768px){
+	.hp .presbyopia .con3 ul li:hover:before{backdrop-filter: blur(14rem); }
+}
+.hp .presbyopia .con4{background-color: #1A1A1A; color: #fff; padding: 152rem 0 180rem;}
+.hp .presbyopia .con4 .area .imgwrap img{width: 100%; height: 100%; object-fit: contain;}
+.hp .presbyopia .con4 .area .textbox{margin-top: 23rem;}
+.hp .presbyopia .con4 .left{float: left; margin-top: 130rem;}
+.hp .presbyopia .con4 .left .imgwrap{width: 399rem;}
+.hp .presbyopia .con4 .right{float: right; margin-top: -150rem;}
+.hp .presbyopia .con4 .right .imgwrap{width: 679rem;}
+.hp .presbyopia .con4 .area .title{margin-bottom: 15rem; font-weight: 300;}
+.hp .presbyopia .con4 .area .sub{opacity: 0.7; font-weight: 200;}
+.hp .presbyopia .con4 .area ul{margin-top: 29rem; font-weight: 200;}
+.hp .presbyopia .con4 .area ul li{padding-left: 52rem; position: relative; float: left;}
+.hp .presbyopia .con4 .area ul li:not(:last-child){margin-right: 31rem;}
+.hp .presbyopia .con4 .right ul li img{margin-right: 11rem; width: 37rem; object-fit: contain; position: absolute; left: 0; top: 50%; transform: translateY(-50%);}
+.hp .presbyopia .con4 .left ul{margin-top: 42rem;}
+.hp .presbyopia .con4 .left ul li img{width: 41rem; height: 32rem; margin-right: 11rem; object-fit: contain; position: absolute; left: 0; top: 50%; transform: translateY(-50%);}
+.hp .presbyopia .con5{padding: 150rem 0 200rem;}
+.hp .presbyopia .con5 .title-box{float: left;}
+.hp .presbyopia .con5 .test-box{float: right; }
+.hp .presbyopia .con5 .test-box > span{ display:block; font-size: 16rem; margin-top: 14rem; padding-left:30rem; position:relative;}
+.hp .presbyopia .con5 .test-box > span::before{ content:'!'; display:block; text-align:center; font-size:13rem; width:19rem; height:19rem; min-width:15px; min-height:15px; border-radius:50%; background:#0B1EA8; color:#fff; position:absolute; left:0; top:4rem; font-weight:700;}
+.hp .presbyopia .con5 .test-box .area>*{width: 565rem; min-height: 565rem; border:1px solid rgba(26, 26, 26,0.2); float: left; position: relative; padding: 35rem 45rem 73rem;}
+.hp .presbyopia .con5 .test-box .area .title{font-size: 25rem; font-weight: 600; margin-bottom: 50rem;}
+.hp .presbyopia .con5 .test-box .test1{margin-right: 20rem;}
+.hp .presbyopia .con5 .test-box .area span{font-size: 13rem; color: #111111; text-transform: uppercase; position: absolute; top: 41rem; right: 45rem; border: 1px solid rgba(26, 26, 26,0.5); border-radius: 12.13rem; height: 25rem; line-height: 25rem; width: 100rem; text-align: center;}
+.hp .presbyopia .con5 .test-box ul li{border-bottom:1px dashed #d7d7d7; font-size: 17rem; padding-bottom: 21rem;}
+.hp .presbyopia .con5 .test-box ul li:not(:last-child){margin-bottom: 19rem;}
+.hp .presbyopia .con5 .test-box ul li input[type="checkbox"] + label{position: relative; padding-left: 34rem; cursor: pointer; display: inline-block;}
+.hp .presbyopia .con5 .test-box ul li input[type="checkbox"] + label::before{content: ''; position: absolute; width: 23.37rem; height: 23.37rem; border-radius: 50%; background-color: #fff; border:1px solid #c0c0c0; left: 0; top: 2rem;}
+.hp .presbyopia .con5 .test-box ul li input[type="checkbox"] + label::after{content: ''; position: absolute; top: 11rem; left: 9rem; width: 6.64rem; height: 6.64rem; background-color: #0B1EA8; border-radius: 50%; opacity: 0; transition: all 150ms ease;}
+.hp .presbyopia .con5 .test-box ul li input[type="checkbox"]:checked + label::after{opacity: 1;}
+.hp .presbyopia .dsContact .sub{font-size: 18rem; opacity: 0.7; line-height: 1.55; margin-top: 35rem; font-weight: 200;}
+.hp .presbyopia .numbox{position: absolute; top: 156rem; right: 170rem;}
+.hp .presbyopia .numbox ul{display: flex;}
+.hp .presbyopia .numbox ul li{border: 1px solid rgba(255,255,255,0.7); text-align: center; width: 178rem; height: 213rem; padding-top: 35rem; position: relative;}
+.hp .presbyopia .numbox ul li:not(:last-child){margin-right: 18rem;}
+.hp .presbyopia .numbox ul li p:first-child{font-size: 77rem; font-weight: 300; display: inline-block;}
+.hp .presbyopia .numbox ul li span{font-size: 14rem; font-weight: 100; display: inline-block;}
+.hp .presbyopia .numbox ul li p:last-child{font-size: 14rem; font-weight: 200; position: absolute; bottom: 18rem; width: 100%;}
+.hp .presbyopia > .top .txt2{ opacity: .7;}
+.hp .dsContact{ width: 100%; height: 992rem; position: relative; margin-bottom: -22rem; padding-top: 150rem; color: #fff;}
+.hp .dsContact .inner{ display: flex; justify-content: space-between; }
+.hp .dsContact .dcTit{ font-size: 35rem;}
+@media (max-width:767px) {
+  .hp .bw-w400{font-weight: 400 !important;}
+  .hp .diagnosis .sub-nav{font-size: 13rem; white-space: nowrap;}
+  .hp .diagnosis .sub-nav.type1 li:not(:last-child){padding-right: 24rem; margin-right: 4rem;}
+  .hp .diagnosis .sub-nav.type1 li:not(:last-child)::after{width: 20rem;}
+  .hp .dsContact {padding-top: 72rem; height: 616rem; position: relative;}
+  .hp .dsContact .inner{display: block; text-align: center;}
+  .hp .dsContact .inner > *{width: 100%;}
+  .hp .dsContact .dcTit{font-size: 18rem; margin-bottom: 18rem;}
+  .hp .pb_c >.top{overflow: hidden;}
+  .hp .pb_c >.top .textbox{width: 100%; left: 0; bottom: 96rem; padding: 0 20rem;}
+  .hp .pb_c >.top .textbox .txt1{font-size: 30rem;}
+  .hp .pb_c >.top .textbox .txt1 + p{font-size: 14rem; line-height: 1.45;}
+  .hp .pb_c >.top .time li:not(:last-child)::after{background: url("../img/time-icon-m.webp") no-repeat; top: 33rem; right: -11rem;}
+  .hp .pb_c >.top .time{left: 20rem; top: 140rem; bottom: auto;}
+  .hp .pb_c >.top .time p{font-size: 50rem;}
+  .hp .pb_c >.top .time span{font-size: 10rem; letter-spacing: 1rem;}
+  .hp .pb_c >.top .time li{width: 58rem;}
+  .hp .pb_c >.top .time li:last-child{width: 93rem;}
+  .hp .pb_c >.top .time li:not(:last-child){margin-right: 15rem;}
+  .hp .pb_c >.top .top-svg{height: 345rem; bottom: -20rem; left: -30rem; width: auto;}
+  .hp .pb_c .sub-nav ~ .txt1 + p{font-size: 14rem;}
+  .hp .pb_c .sub-nav ~ .txt1 + p br{display: none;}
+  .hp .presbyopia .txt1{font-size: 18rem; font-weight: 300; margin-bottom: 37rem;}
+  .hp .presbyopia .con1{padding: 90rem 0 60rem;}
+  .hp .presbyopia .con1 .graph{margin: 27rem 0; width: 100%;}
+  .hp .presbyopia .con1 .graph .area{height: 190rem;}
+  .hp .presbyopia .con1 .graph .area .back li{padding-left: 0; height: 28rem;}
+  .hp .presbyopia .con1 .graph .area .back li::before{width: 100%; opacity: 0.5;}
+  .hp .presbyopia .con1 .graph .area .back li span{display: none;}
+  .hp .presbyopia .con1 .graph .area .year{font-size: 14rem;}
+  .hp .presbyopia .con1 .graph .area .bar-box{width: 100%; bottom: 21rem;}
+  .hp .presbyopia .con1 .graph .area .bar-box li p{font-size: 14rem;}
+  .hp .presbyopia .con1 .graph .area .bar-box li div{width: 10.5rem;}
+  .hp .presbyopia .con1 .graph .area .year{width: 100%;}
+  .hp .presbyopia .con1 .graph >p{font-size: 13rem; margin-top: 20rem;}
+  .hp .presbyopia .con2{padding: 90rem 0 80rem;}
+  .hp .presbyopia .con2 .right{font-size: 14rem; width: 100%; margin: 39rem 0 50rem;}
+  .hp .pb_c .pb_c-list>*{padding: 31rem 0;}
+  .hp .pb_c .pb_c-list .imgbox{width: 100%;}
+  .hp .pb_c .pb_c-list .imgbox li{height: 147rem; width: 155rem;}
+  .hp .pb_c .pb_c-list.border-2 .imgbox li:first-child{width: 155rem;}
+  .hp .pb_c .pb_c-list .imgbox li:not(:last-child){margin-right: 10rem;}
+  .hp .pb_c .pb_c-list .imgbox li.one img{width: 134rem;}
+  .hp .pb_c .pb_c-list .imgbox li.two img{width: 133rem;}
+  .hp .pb_c .pb_c-list .textbox{margin-top: 35rem;}
+  .hp .pb_c .pb_c-list .textbox .title{font-size: 18rem; margin-bottom: 13rem;}
+  .hp .pb_c .pb_c-list .textbox .sub{font-size: 15rem; margin-bottom: 5rem;}
+  .hp .pb_c .pb_c-list .textbox .txt{font-size: 14rem; line-height: 1.45;}
+  .hp .pb_c .pb_c-list .textbox .txt br{display: none;}
+  .hp .presbyopia .con3{height: auto;}
+  .hp .presbyopia .con3 ul{height: auto;}
+  .hp .presbyopia .con3 ul li{width: 100%; height: 330rem;}
+  .hp .presbyopia .con3 ul li:nth-child(1){background-image: url("../img/presbyopia-05_mHover.webp");}
+  .hp .presbyopia .con3 ul li:nth-child(2){background-image: url("../img/presbyopia-06_mHover.webp");}
+  .hp .presbyopia .con3 ul .title{font-size: 16rem;}
+  .hp .presbyopia .con3 ul .textbox{top: 39rem;}
+  .hp .presbyopia .con3 ul .textbox .sub{font-size: 14rem;}
+  .hp .presbyopia .con3 ul li > .title{font-size: 14rem; padding: 5.5rem 23rem; bottom: 34rem;}
+  .hp .presbyopia .con4{padding: 90rem 0 70rem;}
+  .hp .presbyopia .con4 .left{margin-top: 45rem;}
+  .hp .presbyopia .con4 .left .imgwrap{width: 100%;}
+  .hp .presbyopia .con4 .area .textbox{margin-top: 25rem;}
+  .hp .presbyopia .con4 .area .title{font-size: 16rem; margin-bottom: 12rem;}
+  .hp .presbyopia .con4 .area .sub{font-size: 14rem;}
+  .hp .presbyopia .con4 .area .sub br{display: none;}
+  .hp .presbyopia .con4 .left ul{margin-top: 23rem;}
+  .hp .presbyopia .con4 .area ul li{float: none; line-height: 2.5; padding-left: 42rem;}
+  .hp .presbyopia .con4 .area ul li:not(:last-child){margin-right: auto;}
+  .hp .presbyopia .con4 .left ul li img{width: 23rem; height: auto;}
+  .hp .presbyopia .con4 .right{margin-top: 70rem;}
+  .hp .presbyopia .con4 .right .imgwrap{width: 100%;}
+  .hp .presbyopia .con4 .right ul li img{max-width: 32rem; height: auto; width: auto;}
+  .hp .presbyopia .con5{padding: 70rem 0 100rem}
+  .hp .presbyopia .con5 .test-box .area>*{width: 100%; min-height: auto; padding: 37rem 14rem 14rem;}
+  .hp .presbyopia .con5 .test-box .area .title{font-size: 16rem; margin-bottom: 33rem;}
+  .hp .presbyopia .con5 .test-box ul li{font-size: 14rem;}
+  .hp .presbyopia .con5 .test-box ul li input[type="checkbox"] + label::before{width: 19rem; height: 19rem;}
+  .hp .presbyopia .con5 .test-box ul li input[type="checkbox"]:checked + label::after{top: 8.5rem; left: 7.5rem;}
+  .hp .presbyopia .con5 .test-box ul li:last-child{border-bottom: none;}
+  .hp .presbyopia .con5 .test-box .area span{top: 35rem; right: 13rem;}
+  .hp .presbyopia .con5 .test-box .test1{margin: 0 0 30rem 0;}
+  .hp .presbyopia .ll-11 .dsContact .cover{ object-position:66% center;}
+  .hp .presbyopia .dsContact .sub{font-size: 14rem; margin-top: 18rem;}
+  .hp .presbyopia .numbox{position: static; margin-top: 36rem;}
+  .hp .presbyopia .dsContact .inner{height: auto;}
+  .hp .presbyopia .numbox ul{justify-content: center;}
+  .hp .presbyopia .numbox ul li{height: 169rem; width: 140rem; padding-top: 25rem;}
+  .hp .presbyopia .numbox ul li:not(:last-child){margin-right: 14rem;}
+  .hp .presbyopia .numbox ul li p:first-child{font-size: 60rem;}
+  .hp .presbyopia .numbox ul li span{font-size: 12rem;}
+  .hp .presbyopia .numbox ul li p:last-child{font-size: 13rem; bottom: 10rem;}
+}

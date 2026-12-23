@@ -6,7 +6,7 @@
 .reserve.is-drawn .reserve-lines span{height:100%;}
 .reserve-art img{position:absolute;left:50%;top:50%;width:auto;height:calc(100% - 36px);max-width:none;transform:translate(-50%,-50%);}
 .reserve-body{padding:35px 20px 60px;}
-.reserve-title{margin:0;font-size:22px;font-weight:600;line-height:1.45;}
+.reserve-title{margin:0;font-size:22px;font-weight:700;line-height:1.45;}
 .reserve-title span{color:var(--primary);}
 .reserve-sub{margin:8px 0 0;font-size:14px;font-weight:300;}
 .reserve-fields{margin-top:18px;border-top:1px solid #9A9A9A;}

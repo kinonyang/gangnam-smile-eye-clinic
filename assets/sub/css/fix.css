@@ -23,3 +23,6 @@
 .hp .ll-11{padding-bottom:100px !important;background:#fff;}
 @media (max-width:767px){.hp .ll-11{padding-bottom:60px !important;}}
 .hp .ll-11 .dsContact{margin-bottom:0;}
+
+/* 첫 화면 영문 타이틀(SMART / NEW SMILE LASIK) 두께: 100 → 200 */
+.hp .top.whzone .title.futura,.hp .top.whzone .title.futura span{font-weight:200 !important;}

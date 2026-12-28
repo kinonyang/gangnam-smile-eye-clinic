@@ -500,7 +500,7 @@
   .target-item p{font-size:13px;margin:0;color:var(--ink);opacity:.8;}
 
   /* ---------- Differentiators ---------- */
-  .diff{padding:80px 20px 100px;}
+  .diff{padding:80px 20px 100px;background:var(--bg-soft);}
   .diff .inner{max-width:1004px;margin:0 auto;}
   .diff-grid{display:flex;flex-direction:column;gap:40px;margin-top:20px;}
   /* 모바일 비율: 필요한 값으로 여기서 조절 */
@@ -752,12 +752,14 @@
     .target-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
     h2.heading{font-size:30px;}
 
-    .diff-grid{flex-direction:row;gap:16px;}
-    .diff-card{flex:1;}
+    .diff .eyebrow{font-size:18px;margin-bottom:15px;}
+    .diff h2.heading{font-size:32px;line-height:1.2;}
+    .diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;margin-top:32px;}
     /* PC 비율: 필요한 값으로 여기서 조절 (모바일과 독립적) */
-    .diff-img{aspect-ratio:326/240;}
-    .diff-card h3{font-size:22px;}
-    .diff-card p{font-size:15px;}
+    .diff-img{aspect-ratio:496/278;border-radius:30px;}
+    .diff-card:first-child .diff-img img{object-position:50% 15%;} /* 수술모자가 잘리지 않도록 위쪽 기준 */
+    .diff-card h3{font-size:24px;}
+    .diff-card p{font-size:16px;line-height:1.4;}
     .diff-card .mobile-text{display:none;}
     .diff-card .desktop-text{display:inline;}
 
@@ -1187,45 +1189,43 @@
               <img src="assets/diff/diff-experience.jpg" alt="풍부한 임상경험" />
             </picture>
           </div>
-          <h3>
-            <span class="mobile-text">풍부한 임상경험, 5년 연속 최다 수술 기록</span>
-            <span class="desktop-text">풍부한 임상경험,<br />5년 연속 최다 수술 기록</span>
-          </h3>
+          <h3>풍부한 임상경험, 5년 연속 최다 수술 기록</h3>
           <p>
             <span class="mobile-text">최신장비 5세대 ATOS를 활용한<br />스마일수술 최다 기록 보유</span>
-            <span class="desktop-text">최신장비 5세대 ATOS를 활용한<br />스마일수술 최다 기록 보유</span>
+            <span class="desktop-text">최신장비 5세대 ATOS를 활용한 스마일수술 최다 기록 보유</span>
           </p>
         </div>
         <div class="diff-card reveal-up" data-reveal-group="diff">
           <div class="diff-img">
-            <picture>
-              <source media="(min-width:900px)" srcset="assets/diff/diff-results-pc.jpg" />
-              <img src="assets/diff/diff-results.jpg" alt="목표시력 달성" />
-            </picture>
+            <img src="assets/diff/diff-results2.jpg" alt="목표시력 달성" />
           </div>
-          <h3>
-            <span class="mobile-text">스마일수술 목표시력 99% 달성</span>
-            <span class="desktop-text">스마일수술<br />목표시력 99% 달성</span>
-          </h3>
+          <h3>스마일수술 목표시력 99% 달성</h3>
           <p>
             <span class="mobile-text">ESCRS,KSCRS,KOS 논문을 통해<br />목표 근시교정98%, 난시교정 99% 달성 발표</span>
-            <span class="desktop-text">ESCRS,KSCRS,KOS<br />논문을 통해 목표 근시교정98%,<br />난시교정 99% 달성 발표</span>
+            <span class="desktop-text">ESCRS,KSCRS,KOS 논문을 통해 목표 근시교정98%,<br />난시교정 99% 달성 발표</span>
+          </p>
+        </div>
+        <div class="diff-card reveal-up" data-reveal-group="diff">
+          <div class="diff-img">
+            <img src="assets/tour/web/tour-open-or.jpg" alt="OPEN 수술실" />
+          </div>
+          <h3>신뢰를 더한 OPEN 수술실</h3>
+          <p>
+            <span class="mobile-text">투명함을 지향하는 안과, 개방형 수술실 모든 과정을 직접<br />확인할 수 있습니다.</span>
+            <span class="desktop-text">투명함을 지향하는 안과, 개방형 수술실 모든 과정을 직접 확인할 수<br />있습니다.</span>
           </p>
         </div>
         <div class="diff-card reveal-up" data-reveal-group="diff">
           <div class="diff-img">
             <picture>
-              <source media="(min-width:900px)" srcset="assets/diff/diff-surgery-room-pc.jpg" />
-              <img src="assets/diff/diff-surgery-room.jpg" alt="OPEN 수술실" />
+              <source media="(min-width:900px)" srcset="assets/diff/diff-Kahf-pc.jpg" />
+              <img src="assets/diff/diff-Kahf.jpg" alt="보건복지부 KAHF 인증 마크, 인증기간 2026.11.24~2030.11.23" />
             </picture>
           </div>
-          <h3>
-            <span class="mobile-text">신뢰를 더한 OPEN 수술실</span>
-            <span class="desktop-text">신뢰를 더한<br />OPEN 수술실</span>
-          </h3>
+          <h3>보건복지부 KAHF 인증 의료기관</h3>
           <p>
-            <span class="mobile-text">투명함을 지향하는 안과, 개방형 수술실 모든 과정을 직접<br />확인할 수 있습니다.</span>
-            <span class="desktop-text">투명함을 지향하는 안과, 개방형 수술실<br />모든 과정을 직접 확인할 수 있습니다.</span>
+            <span class="mobile-text">글로벌 의료서비스 기준에 부합하는 체계적인<br />의료서비스를 국내 환자에게도 제공하고 있습니다.</span>
+            <span class="desktop-text">글로벌 의료서비스 기준에 부합하는 체계적인 의료서비스를<br />국내 환자에게도 제공하고 있습니다.</span>
           </p>
         </div>
       </div>
